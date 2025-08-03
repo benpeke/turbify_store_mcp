@@ -1,0 +1,21 @@
+# Smithery configuration file: https://smithery.ai/docs/config#smitheryyaml
+
+startCommand:
+  type: stdio
+  configSchema:
+    # JSON Schema defining the configuration options for the MCP.
+    type: object
+    required:
+      - storeId
+      - partnerToken
+    properties:
+      TURBIFY_STORE_ID:
+        type: string
+        description: The store ID.
+      TURBIFY_CONTRACT_TOKEN:
+        type: string
+        description: The contract token for the store.
+  commandFunction:
+    # A function that produces the CLI command to start the MCP on stdio.
+    |-
+    (config) => ({ command: 'uv', args: ['run', 'turbify-mcp'], env: { TURBIFY_STORE_ID: config.storeId, TURBIFY_CONTRACT_TOKEN: config.partnerToken } })

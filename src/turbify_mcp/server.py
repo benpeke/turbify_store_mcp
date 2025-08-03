@@ -1,14 +1,20 @@
 """Main MCP server for Turbify Store integration."""
 
+import logging
 from mcp.server.fastmcp import FastMCP
 
-from .config import validate_environment
-
-from .tools.catalog_tools_classes import register_catalog_tools
-from .resources.documentation import register_documentation_resources
+from turbify_mcp.utils.config import validate_environment
+from turbify_mcp.tools.catalog_tools import register_catalog_tools
+from turbify_mcp.resources.documentation import register_documentation_resources
 
 # Initialize FastMCP server
 mcp = FastMCP("Turbify Store MCP Server")
+
+# Set up logging
+logging.basicConfig(level=logging.INFO)
+
+# Initialize logger
+logger = logging.getLogger(__name__)
 
 
 def setup_server():
@@ -17,12 +23,12 @@ def setup_server():
     try:
         validate_environment()
     except ValueError as e:
-        print(f"Configuration error: {e}")
-        print("Please set the required environment variables:")
-        print("  TURBIFY_STORE_ID - Your Turbify Store ID")
-        print("  TURBIFY_CONTRACT_TOKEN - Your contract token")
+        logger.error(f"Configuration error: {e}")
+        logger.error("Please set the required environment variables:")
+        logger.error("  TURBIFY_STORE_ID - Your Turbify Store ID")
+        logger.error("  TURBIFY_CONTRACT_TOKEN - Your contract token")
         return False
-    
+
     # Register all tools
     register_catalog_tools(mcp)
     
@@ -34,13 +40,13 @@ def setup_server():
 
 def main():
     """Main entry point for the MCP server."""
-    print("Starting Turbify Store MCP Server...")
+    logger.info("Starting Turbify Store MCP Server...")
     
     if not setup_server():
-        print("Server setup failed. Exiting.")
+        logger.error("Server setup failed. Exiting.")
         return
     
-    print("Server configured successfully. Starting MCP server...")
+    logger.info("Server configured successfully. Starting MCP server...")
     mcp.run(transport='stdio')
 
 

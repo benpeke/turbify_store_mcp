@@ -65,10 +65,7 @@ turbify-mcp
 Using MCP Inspector
 
 ```bash
-mcp-inspector "/Users/Ben/.local/bin/uv --directory /Users/Ben/Developer/TurbifyMCP run -m turbify_mcp.server"
-
-Command: /Users/Ben/.local/bin/uv
-Arguments: run --directory /Users/Ben/Developer/TurbifyMCP --with mcp mcp run run_server.py
+mcp-inspector "python run_server.py"
 ```
 
 ### Available Tools
