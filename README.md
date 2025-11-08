@@ -2,6 +2,10 @@
 
 A Model Context Protocol (MCP) server for managing Turbify Store catalogs. This server provides tools to create, update, delete, and search catalog items through the Turbify Store Catalog API.
 
+<a href="https://glama.ai/mcp/servers/@benpeke/turbify_store_mcp">
+  <img width="380" height="200" src="https://glama.ai/mcp/servers/@benpeke/turbify_store_mcp/badge" alt="Turbify Store Server MCP server" />
+</a>
+
 ## Features
 
 - **Item Management**: Create, update, and delete catalog items
