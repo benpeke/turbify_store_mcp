@@ -1,3 +1,5 @@
+[![MseeP.ai Security Assessment Badge](https://mseep.net/pr/benpeke-turbify-store-mcp-badge.png)](https://mseep.ai/app/benpeke-turbify-store-mcp)
+
 # Turbify Store MCP Server
 
 A Model Context Protocol (MCP) server for managing Turbify Store catalogs. This server provides tools to create, update, delete, and search catalog items through the Turbify Store Catalog API.
